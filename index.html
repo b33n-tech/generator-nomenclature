@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nomenclature — Illustrations & Items</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f3ee;
+  --surface: #faf9f6;
+  --surface2: #f0ede6;
+  --border: #d8d3c8;
+  --border2: #c8c2b4;
+  --text: #1a1916;
+  --text2: #5a5750;
+  --text3: #8a8580;
+  --accent: #2a3d8f;
+  --accent-light: #e8ecf8;
+  --mono: 'IBM Plex Mono', monospace;
+  --serif: 'Literata', Georgia, serif;
+  --radius: 6px;
+  --radius-lg: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--serif);
+  font-size: 15px;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* LAYOUT */
+.app { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+
+/* SIDEBAR */
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 2rem 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar-brand {
+  padding: 0 1.5rem 2rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+.sidebar-brand h1 {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text2);
+  line-height: 1.4;
+}
+.sidebar-brand .brand-sub {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 3px;
+  font-family: var(--mono);
+}
+.nav-section {
+  padding: 0 1rem;
+  margin-bottom: .25rem;
+}
+.nav-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text3);
+  padding: .5rem .5rem .25rem;
+}
+.nav-item {
+  display: block;
+  padding: .45rem .75rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13.5px;
+  color: var(--text2);
+  transition: all .12s;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-family: var(--serif);
+}
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active { background: var(--accent-light); color: var(--accent); font-weight: 500; }
+.sidebar-footer {
+  margin-top: auto;
+  padding: 1.5rem 1.5rem 0;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+  line-height: 1.8;
+}
+
+/* MAIN */
+.main { padding: 2.5rem 3rem; max-width: 820px; }
+.page { display: none; }
+.page.active { display: block; }
+
+.page-header { margin-bottom: 2rem; }
+.page-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: -.01em;
+  color: var(--text);
+  margin-bottom: .3rem;
+}
+.page-desc { font-size: 13.5px; color: var(--text3); font-family: var(--mono); }
+
+/* CARDS */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.card-title {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--text3);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.card-title .seg-badge {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: center;
+  color: white;
+}
+.seg-a { background: #2a3d8f; }
+.seg-b { background: #1a7a5a; }
+.seg-c { background: #8a5a10; }
+.seg-d { background: #7a1a4a; }
+
+/* FORM ELEMENTS */
+.row { display: grid; gap: 1rem; margin-bottom: .9rem; }
+.row-2 { grid-template-columns: 1fr 1fr; }
+.row-3 { grid-template-columns: 1fr 1fr 1fr; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label {
+  font-size: 12px;
+  color: var(--text2);
+  font-family: var(--mono);
+}
+.field input, .field select {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color .12s;
+}
+.field input:focus, .field select:focus { border-color: var(--accent); }
+.field input::placeholder { color: var(--text3); }
+.field .hint { font-size: 11px; color: var(--text3); font-family: var(--mono); }
+
+/* RADIO PILLS */
+.pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 12.5px;
+  cursor: pointer;
+  background: var(--bg);
+  color: var(--text2);
+  font-family: var(--mono);
+  transition: all .12s;
+  user-select: none;
+}
+.pill:hover { border-color: var(--border2); color: var(--text); }
+.pill.active { background: var(--accent); border-color: var(--accent); color: white; }
+
+/* DIVIDER */
+.divider { height: 1px; background: var(--border); margin: 1.1rem 0; }
+
+/* RESULT */
+.result-card {
+  background: var(--text);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  position: sticky;
+  bottom: 2rem;
+}
+.result-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: rgba(255,255,255,.4);
+  margin-bottom: .75rem;
+}
+.result-code {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  word-break: break-all;
+  line-height: 1.8;
+  letter-spacing: .03em;
+}
+.result-segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 1rem;
+}
+.seg-pill {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+.seg-pill-a { background: rgba(100,120,220,.25); color: #aab4f0; }
+.seg-pill-b { background: rgba(50,160,100,.2); color: #80d4a8; }
+.seg-pill-c { background: rgba(210,150,30,.2); color: #e0c070; }
+.seg-pill-d { background: rgba(200,80,140,.2); color: #e898c0; }
+.result-actions { display: flex; gap: .75rem; margin-top: 1rem; }
+.btn-copy {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 6px 16px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,.2);
+  background: transparent;
+  color: rgba(255,255,255,.7);
+  cursor: pointer;
+  transition: all .12s;
+}
+.btn-copy:hover { background: rgba(255,255,255,.1); color: white; }
+.btn-save {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 6px 16px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,.3);
+  background: rgba(255,255,255,.08);
+  color: rgba(255,255,255,.8);
+  cursor: pointer;
+  transition: all .12s;
+}
+.btn-save:hover { background: rgba(255,255,255,.15); }
+
+/* TABLES (auteurs, versions) */
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--text3);
+  padding: .5rem .75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.data-table td {
+  padding: .55rem .75rem;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--text);
+  vertical-align: middle;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: var(--surface2); }
+.data-table .id-cell { color: var(--accent); font-weight: 500; }
+.btn-delete {
+  font-size: 11px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+  color: var(--text3);
+  font-family: var(--mono);
+}
+.btn-delete:hover { border-color: #c0392b; color: #c0392b; }
+.btn-primary {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  padding: 7px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  transition: all .12s;
+}
+.btn-primary:hover { background: #1f2f6e; }
+.btn-secondary {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  padding: 7px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text2);
+  cursor: pointer;
+  transition: all .12s;
+}
+.btn-secondary:hover { background: var(--surface2); }
+.actions-row { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1rem; }
+
+/* ID BADGE */
+.id-badge {
+  font-family: var(--mono);
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: .08em;
+  padding: 1rem 0 .5rem;
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--text);
+  color: white;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  padding: .6rem 1.2rem;
+  border-radius: var(--radius);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all .2s;
+  pointer-events: none;
+  z-index: 1000;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* HISTORY */
+.history-entry {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .85rem 1rem;
+  margin-bottom: .5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.history-code { font-family: var(--mono); font-size: 12px; color: var(--text); word-break: break-all; flex: 1; }
+.history-date { font-family: var(--mono); font-size: 10px; color: var(--text3); white-space: nowrap; }
+.history-actions { display: flex; gap: .4rem; }
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text3);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 720px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar { height: auto; position: static; flex-direction: row; flex-wrap: wrap; padding: 1rem; gap: .5rem; }
+  .sidebar-brand { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+  .main { padding: 1.5rem 1.25rem; }
+  .row-2, .row-3 { grid-template-columns: 1fr; }
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.page.active { animation: fadeIn .18s ease; }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h1>Nomenclature<br>Iconographique</h1>
+    <div class="brand-sub">v1.0 — 2026</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Outils</div>
+    <button class="nav-item active" onclick="nav('nomenclature')">Générer nomenclature</button>
+    <button class="nav-item" onclick="nav('history')">Historique</button>
+  </div>
+
+  <div class="nav-section" style="margin-top:.5rem">
+    <div class="nav-label">Tables de référence</div>
+    <button class="nav-item" onclick="nav('auteurs')">Auteurs &amp; IDs</button>
+    <button class="nav-item" onclick="nav('versions')">Versions numériques</button>
+  </div>
+
+  <div class="nav-section" style="margin-top:.5rem">
+    <div class="nav-label">Données</div>
+    <button class="nav-item" onclick="exportAll()">Exporter JSON</button>
+    <button class="nav-item" onclick="importTrigger()">Importer JSON</button>
+    <input type="file" id="import-file" accept=".json" style="display:none" onchange="importAll(event)">
+  </div>
+
+  <div class="sidebar-footer">
+    Stockage local (localStorage)<br>
+    Exporter régulièrement vos données
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- PAGE: NOMENCLATURE -->
+  <div class="page active" id="page-nomenclature">
+    <div class="page-header">
+      <div class="page-title">Générer une nomenclature</div>
+      <div class="page-desc">Remplissez les segments A → D. La nomenclature se construit en temps réel.</div>
+    </div>
+
+    <!-- A — AUTEUR -->
+    <div class="card">
+      <div class="card-title"><span class="seg-badge seg-a">A</span> Auteur(s)</div>
+      <div class="row" style="margin-bottom:.9rem">
+        <div class="field">
+          <label>Type d'auteur</label>
+          <div class="pill-group" id="author-type-group">
+            <div class="pill active" data-val="solo" onclick="setAuthorType('solo',this)">Auteur unique</div>
+            <div class="pill" data-val="duo" onclick="setAuthorType('duo',this)">2 auteurs</div>
+            <div class="pill" data-val="collectif" onclick="setAuthorType('collectif',this)">Collectif (3+)</div>
+            <div class="pill" data-val="institution" onclick="setAuthorType('institution',this)">Institution</div>
+          </div>
+        </div>
+      </div>
+      <div class="row row-2">
+        <div class="field">
+          <label id="lbl-a1">ID auteur (5 chiffres)</label>
+          <input type="text" id="id-a1" maxlength="5" placeholder="00001" oninput="liveUpdate()">
+          <span class="hint" id="hint-a1"></span>
+        </div>
+        <div class="field" id="field-a2" style="display:none">
+          <label>ID auteur 2 (5 chiffres)</label>
+          <input type="text" id="id-a2" maxlength="5" placeholder="00002" oninput="liveUpdate()">
+        </div>
+      </div>
+      <div class="hint" style="margin-top:.25rem; color:var(--text3); font-size:11px; font-family:var(--mono)">
+        Les IDs sont à créer dans la table <strong>Auteurs &amp; IDs</strong>. Collectif → -999 ajouté auto.
+      </div>
+    </div>
+
+    <!-- B — VOLUME -->
+    <div class="card">
+      <div class="card-title"><span class="seg-badge seg-b">B</span> Référence volume</div>
+      <div class="row row-2">
+        <div class="field">
+          <label>Trigramme (ex: FDE)</label>
+          <input type="text" id="ref-tri" maxlength="6" placeholder="FDE" oninput="liveUpdate()">
+        </div>
+        <div class="field">
+          <label>Année d'édition</label>
+          <input type="text" id="ref-year" maxlength="4" placeholder="1986" oninput="liveUpdate()">
+        </div>
+      </div>
+    </div>
+
+    <!-- C — ITEM -->
+    <div class="card">
+      <div class="card-title"><span class="seg-badge seg-c">C</span> Classification de l'item</div>
+      <div class="row row-3">
+        <div class="field">
+          <label>Chapitre (3 ch.)</label>
+          <input type="text" id="item-chap" maxlength="3" placeholder="001" oninput="liveUpdate()">
+        </div>
+        <div class="field">
+          <label>Page (3 ch.)</label>
+          <input type="text" id="item-page" maxlength="3" placeholder="042" oninput="liveUpdate()">
+        </div>
+        <div class="field">
+          <label>N° illustration (000 si absent)</label>
+          <input type="text" id="item-illu" maxlength="3" placeholder="000" oninput="liveUpdate()">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Nature de l'item</label>
+          <div class="pill-group" id="nature-group">
+            <div class="pill active" data-val="1" onclick="setNature('1',this)">1 — Photo</div>
+            <div class="pill" data-val="2" onclick="setNature('2',this)">2 — Croquis</div>
+            <div class="pill" data-val="3" onclick="setNature('3',this)">3 — Plan</div>
+            <div class="pill" data-val="4" onclick="setNature('4',this)">4 — Gravure</div>
+          </div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <div class="field">
+          <label>Composition</label>
+          <div class="pill-group" id="compo-group">
+            <div class="pill active" data-val="1" onclick="setCompo('1',this)">1 — Seul</div>
+            <div class="pill" data-val="2" onclick="setCompo('2',this)">2 — Groupe</div>
+          </div>
+        </div>
+      </div>
+      <div id="group-fields" style="display:none">
+        <div class="row row-2" style="margin-top:.75rem">
+          <div class="field">
+            <label>Position dans le groupe</label>
+            <input type="text" id="item-pos" maxlength="2" placeholder="01" oninput="liveUpdate()">
+          </div>
+          <div class="field">
+            <label>Total items du groupe</label>
+            <input type="text" id="item-total" maxlength="2" placeholder="04" oninput="liveUpdate()">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D — CONSULTATION -->
+    <div class="card">
+      <div class="card-title"><span class="seg-badge seg-d">D</span> Modalités de consultation</div>
+      <div class="row">
+        <div class="field">
+          <label>Format</label>
+          <div class="pill-group" id="format-group">
+            <div class="pill active" data-val="0" onclick="setFormat('0',this)">0 — Papier</div>
+            <div class="pill" data-val="1" onclick="setFormat('1',this)">1 — Numérique</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Plateforme / Bibliothèque</label>
+          <div class="pill-group" id="plat-group" style="margin-bottom:8px">
+            <div class="pill" data-val="GAL" onclick="setPlat('GAL',this)">GAL — Gallica</div>
+            <div class="pill" data-val="ARO" onclick="setPlat('ARO',this)">ARO — Archive.org</div>
+            <div class="pill" data-val="PERS" onclick="setPlat('PERS',this)">PERS — Persée</div>
+            <div class="pill" data-val="JST" onclick="setPlat('JST',this)">JST — Jstor</div>
+            <div class="pill active" data-val="custom" onclick="setPlat('custom',this)">Autre →</div>
+          </div>
+          <input type="text" id="plat-custom" maxlength="10" placeholder="BNU, BNF, INHA…" oninput="liveUpdate()">
+        </div>
+      </div>
+      <div class="row row-2">
+        <div class="field">
+          <label>Mois (MM)</label>
+          <input type="text" id="consult-mm" maxlength="2" placeholder="03" oninput="liveUpdate()">
+        </div>
+        <div class="field">
+          <label>Année (YYYY)</label>
+          <input type="text" id="consult-yyyy" maxlength="4" placeholder="2026" oninput="liveUpdate()">
+        </div>
+      </div>
+      <div id="version-fields" style="display:none">
+        <div class="divider"></div>
+        <div class="field">
+          <label>Clé de version numérique (ex: V041)</label>
+          <input type="text" id="version-key" maxlength="4" placeholder="V041" oninput="liveUpdate()">
+          <span class="hint">À établir dans la table "Versions numériques"</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="result-card">
+      <div class="result-label">Nomenclature générée</div>
+      <div class="result-code" id="result-code">—</div>
+      <div class="result-segments" id="result-segs"></div>
+      <div class="result-actions">
+        <button class="btn-copy" onclick="copyResult()">Copier</button>
+        <button class="btn-save" onclick="saveToHistory()">Sauvegarder dans l'historique</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: HISTORY -->
+  <div class="page" id="page-history">
+    <div class="page-header">
+      <div class="page-title">Historique</div>
+      <div class="page-desc">Nomenclatures sauvegardées (stockées localement)</div>
+    </div>
+    <div class="actions-row" style="margin-bottom:1.25rem">
+      <button class="btn-secondary" onclick="clearHistory()">Vider l'historique</button>
+      <button class="btn-secondary" onclick="exportHistory()">Exporter CSV</button>
+    </div>
+    <div id="history-list"><div class="empty-state">Aucune nomenclature sauvegardée</div></div>
+  </div>
+
+  <!-- PAGE: AUTEURS -->
+  <div class="page" id="page-auteurs">
+    <div class="page-header">
+      <div class="page-title">Auteurs &amp; IDs</div>
+      <div class="page-desc">Table des identifiants à 5 chiffres. Institutions : série 90000+</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Ajouter un auteur / institution</div>
+      <div class="row row-2">
+        <div class="field">
+          <label>Nom (auteur ou institution)</label>
+          <input type="text" id="new-author-name" placeholder="Baltrusaitis, Jurgis">
+        </div>
+        <div class="field">
+          <label>ID assigné (auto-incrémenté)</label>
+          <input type="text" id="new-author-id" maxlength="5" placeholder="00001" style="font-family:var(--mono)">
+          <span class="hint" id="next-id-hint"></span>
+        </div>
+      </div>
+      <div class="row row-2">
+        <div class="field">
+          <label>Type</label>
+          <select id="new-author-type">
+            <option value="auteur">Auteur</option>
+            <option value="institution">Institution (90000+)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Notes (optionnel)</label>
+          <input type="text" id="new-author-note" placeholder="">
+        </div>
+      </div>
+      <div class="actions-row">
+        <button class="btn-primary" onclick="addAuthor()">Ajouter</button>
+        <button class="btn-secondary" onclick="suggestNextId()">Suggérer prochain ID</button>
+      </div>
+    </div>
+    <div id="authors-table-wrap"></div>
+  </div>
+
+  <!-- PAGE: VERSIONS -->
+  <div class="page" id="page-versions">
+    <div class="page-header">
+      <div class="page-title">Versions numériques</div>
+      <div class="page-desc">Clés de version pour identifier une numérisation précise (Clé de Version Numérique)</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Ajouter une version</div>
+      <div class="row row-2">
+        <div class="field">
+          <label>Clé (ex: V041)</label>
+          <input type="text" id="new-v-key" maxlength="4" placeholder="V041" style="font-family:var(--mono)">
+        </div>
+        <div class="field">
+          <label>Plateforme</label>
+          <select id="new-v-plat">
+            <option>GAL — Gallica</option>
+            <option>ARO — Archive.org</option>
+            <option>PERS — Persée</option>
+            <option>JST — Jstor</option>
+            <option>Autre</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Volume de référence (ex: FDE_1986)</label>
+          <input type="text" id="new-v-vol" placeholder="FDE_1986" style="font-family:var(--mono)">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>URL / ARK / DOI</label>
+          <input type="text" id="new-v-url" placeholder="ark:/12148/bpt6k...">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Notes (qualité, lacunes…)</label>
+          <input type="text" id="new-v-notes" placeholder="Noir &amp; Blanc, manque page 12">
+        </div>
+      </div>
+      <div class="actions-row">
+        <button class="btn-primary" onclick="addVersion()">Ajouter</button>
+      </div>
+    </div>
+    <div id="versions-table-wrap"></div>
+  </div>
+
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let authorType = 'solo';
+let nature = '1';
+let compo = '1';
+let consultFormat = '0';
+let platCode = 'custom';
+
+// ─── STORAGE ─────────────────────────────────────────────────────────────────
+function loadData(key, def) {
+  try { return JSON.parse(localStorage.getItem(key)) || def; } catch { return def; }
+}
+function saveData(key, val) {
+  localStorage.setItem(key, JSON.stringify(val));
+}
+
+// ─── NAVIGATION ──────────────────────────────────────────────────────────────
+function nav(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (page === 'history') renderHistory();
+  if (page === 'auteurs') renderAuthors();
+  if (page === 'versions') renderVersions();
+}
+
+// ─── PILL HELPERS ─────────────────────────────────────────────────────────────
+function activatePill(group, el) {
+  document.querySelectorAll('#' + group + ' .pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function setAuthorType(v, el) {
+  authorType = v;
+  activatePill('author-type-group', el);
+  const f2 = document.getElementById('field-a2');
+  const l1 = document.getElementById('lbl-a1');
+  const h1 = document.getElementById('hint-a1');
+  if (v === 'duo') { f2.style.display = 'flex'; l1.textContent = 'ID auteur 1 (5 chiffres)'; h1.textContent = ''; }
+  else if (v === 'collectif') { f2.style.display = 'none'; l1.textContent = 'ID auteur principal'; h1.textContent = '-999 ajouté automatiquement'; }
+  else if (v === 'institution') { f2.style.display = 'none'; l1.textContent = 'ID institution (série 90000)'; h1.textContent = ''; }
+  else { f2.style.display = 'none'; l1.textContent = 'ID auteur (5 chiffres)'; h1.textContent = ''; }
+  liveUpdate();
+}
+
+function setNature(v, el) { nature = v; activatePill('nature-group', el); liveUpdate(); }
+function setCompo(v, el) {
+  compo = v; activatePill('compo-group', el);
+  document.getElementById('group-fields').style.display = v === '2' ? 'block' : 'none';
+  liveUpdate();
+}
+function setFormat(v, el) {
+  consultFormat = v; activatePill('format-group', el);
+  document.getElementById('version-fields').style.display = v === '1' ? 'block' : 'none';
+  liveUpdate();
+}
+function setPlat(v, el) {
+  platCode = v; activatePill('plat-group', el);
+  document.getElementById('plat-custom').style.display = v === 'custom' ? 'block' : 'none';
+  liveUpdate();
+}
+
+// ─── NOMENCLATURE BUILDER ────────────────────────────────────────────────────
+function pad(v, n) { return String(v || '').padStart(n, '0'); }
+
+function buildNomenclature() {
+  const a1 = document.getElementById('id-a1').value.trim() || '?????';
+  const a2 = document.getElementById('id-a2').value.trim() || '?????';
+  let authorSeg;
+  if (authorType === 'solo') authorSeg = pad(a1, 5);
+  else if (authorType === 'duo') authorSeg = pad(a1, 5) + '-' + pad(a2, 5);
+  else if (authorType === 'collectif') authorSeg = pad(a1, 5) + '-999';
+  else authorSeg = pad(a1, 5);
+
+  const tri = (document.getElementById('ref-tri').value.trim() || '???').toUpperCase();
+  const yr = document.getElementById('ref-year').value.trim() || '????';
+  const refSeg = tri + '_' + yr;
+
+  const chap = pad(document.getElementById('item-chap').value.trim() || '000', 3);
+  const page = pad(document.getElementById('item-page').value.trim() || '000', 3);
+  const illu = pad(document.getElementById('item-illu').value.trim() || '000', 3);
+  let itemSeg = '_' + chap + '_' + page + '_' + nature + '_' + illu;
+  if (compo === '2') {
+    const pos = pad(document.getElementById('item-pos').value.trim() || '0', 2);
+    const tot = pad(document.getElementById('item-total').value.trim() || '0', 2);
+    itemSeg += '_2_' + pos + '_' + tot;
+  } else {
+    itemSeg += '_1_0';
+  }
+
+  const mm = pad(document.getElementById('consult-mm').value.trim() || '??', 2);
+  const yyyy = document.getElementById('consult-yyyy').value.trim() || '????';
+  let plat;
+  if (platCode === 'custom') plat = (document.getElementById('plat-custom').value.trim() || '???').toUpperCase();
+  else plat = platCode;
+  let consultSeg = '_' + consultFormat + '_' + plat + '_' + mm + yyyy;
+  if (consultFormat === '1') {
+    const vk = document.getElementById('version-key').value.trim() || '????';
+    consultSeg += '_' + vk;
+  }
+
+  return { full: authorSeg + '_' + refSeg + itemSeg + consultSeg, authorSeg, refSeg, itemSeg, consultSeg };
+}
+
+function liveUpdate() {
+  const { full, authorSeg, refSeg, itemSeg, consultSeg } = buildNomenclature();
+  document.getElementById('result-code').textContent = full;
+  const segsEl = document.getElementById('result-segs');
+  segsEl.innerHTML = [
+    ['seg-pill-a', authorSeg, 'auteur'],
+    ['seg-pill-b', refSeg, 'volume'],
+    ['seg-pill-c', itemSeg, 'item'],
+    ['seg-pill-d', consultSeg, 'consultation'],
+  ].map(([cls, txt, lbl]) => `<span class="seg-pill ${cls}" title="${lbl}">${txt}</span>`).join('');
+}
+
+function copyResult() {
+  const txt = document.getElementById('result-code').textContent;
+  if (txt === '—') return;
+  navigator.clipboard.writeText(txt).then(() => toast('Copié !')).catch(() => toast('Copié !'));
+}
+
+function saveToHistory() {
+  const { full } = buildNomenclature();
+  if (full.includes('?')) { toast('Complétez d\'abord tous les champs requis'); return; }
+  const history = loadData('nomenclature_history', []);
+  history.unshift({ code: full, date: new Date().toISOString() });
+  saveData('nomenclature_history', history.slice(0, 200));
+  toast('Sauvegardé dans l\'historique');
+}
+
+// ─── HISTORY ──────────────────────────────────────────────────────────────────
+function renderHistory() {
+  const history = loadData('nomenclature_history', []);
+  const el = document.getElementById('history-list');
+  if (!history.length) { el.innerHTML = '<div class="empty-state">Aucune nomenclature sauvegardée</div>'; return; }
+  el.innerHTML = history.map((h, i) => `
+    <div class="history-entry">
+      <div class="history-code">${h.code}</div>
+      <div style="display:flex;align-items:center;gap:.75rem;flex-shrink:0">
+        <div class="history-date">${new Date(h.date).toLocaleDateString('fr-FR')}</div>
+        <button class="btn-copy" style="color:var(--text2);border-color:var(--border)" onclick="copyStr('${h.code}')">Copier</button>
+        <button class="btn-delete" onclick="deleteHistory(${i})">✕</button>
+      </div>
+    </div>`).join('');
+}
+
+function deleteHistory(i) {
+  const history = loadData('nomenclature_history', []);
+  history.splice(i, 1);
+  saveData('nomenclature_history', history);
+  renderHistory();
+}
+
+function clearHistory() {
+  if (!confirm('Vider tout l\'historique ?')) return;
+  saveData('nomenclature_history', []);
+  renderHistory();
+}
+
+function exportHistory() {
+  const history = loadData('nomenclature_history', []);
+  const csv = 'code,date\n' + history.map(h => `"${h.code}","${h.date}"`).join('\n');
+  download('historique_nomenclature.csv', csv, 'text/csv');
+}
+
+// ─── AUTHORS TABLE ────────────────────────────────────────────────────────────
+function renderAuthors() {
+  const authors = loadData('nomenclature_authors', []);
+  const wrap = document.getElementById('authors-table-wrap');
+  if (!authors.length) { wrap.innerHTML = '<div class="empty-state">Aucun auteur enregistré</div>'; return; }
+  wrap.innerHTML = `<div class="card" style="padding:0;overflow:hidden">
+    <table class="data-table">
+      <thead><tr><th>ID</th><th>Nom</th><th>Type</th><th>Notes</th><th></th></tr></thead>
+      <tbody>${authors.map((a, i) => `<tr>
+        <td class="id-cell">${a.id}</td>
+        <td>${a.name}</td>
+        <td style="color:var(--text3)">${a.type}</td>
+        <td style="color:var(--text3)">${a.note || ''}</td>
+        <td><button class="btn-delete" onclick="deleteAuthor(${i})">Supprimer</button></td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+}
+
+function addAuthor() {
+  const name = document.getElementById('new-author-name').value.trim();
+  const id = document.getElementById('new-author-id').value.trim();
+  const type = document.getElementById('new-author-type').value;
+  const note = document.getElementById('new-author-note').value.trim();
+  if (!name || !id) { toast('Nom et ID requis'); return; }
+  const authors = loadData('nomenclature_authors', []);
+  if (authors.find(a => a.id === id)) { toast('Cet ID existe déjà'); return; }
+  authors.push({ id: id.padStart(5, '0'), name, type, note });
+  authors.sort((a, b) => a.id.localeCompare(b.id));
+  saveData('nomenclature_authors', authors);
+  document.getElementById('new-author-name').value = '';
+  document.getElementById('new-author-id').value = '';
+  document.getElementById('new-author-note').value = '';
+  renderAuthors();
+  toast('Auteur ajouté : ' + id.padStart(5, '0'));
+}
+
+function deleteAuthor(i) {
+  const authors = loadData('nomenclature_authors', []);
+  authors.splice(i, 1);
+  saveData('nomenclature_authors', authors);
+  renderAuthors();
+}
+
+function suggestNextId() {
+  const authors = loadData('nomenclature_authors', []);
+  const type = document.getElementById('new-author-type').value;
+  const isInst = type === 'institution';
+  const relevant = authors.filter(a => isInst ? parseInt(a.id) >= 90000 : parseInt(a.id) < 90000);
+  let next;
+  if (!relevant.length) next = isInst ? 90001 : 1;
+  else next = Math.max(...relevant.map(a => parseInt(a.id))) + 1;
+  const nextStr = String(next).padStart(5, '0');
+  document.getElementById('new-author-id').value = nextStr;
+  document.getElementById('next-id-hint').textContent = 'Prochain disponible : ' + nextStr;
+}
+
+// ─── VERSIONS TABLE ───────────────────────────────────────────────────────────
+function renderVersions() {
+  const versions = loadData('nomenclature_versions', []);
+  const wrap = document.getElementById('versions-table-wrap');
+  if (!versions.length) { wrap.innerHTML = '<div class="empty-state">Aucune version enregistrée</div>'; return; }
+  wrap.innerHTML = `<div class="card" style="padding:0;overflow:hidden">
+    <table class="data-table">
+      <thead><tr><th>Clé</th><th>Plateforme</th><th>Volume</th><th>URL/ARK</th><th>Notes</th><th></th></tr></thead>
+      <tbody>${versions.map((v, i) => `<tr>
+        <td class="id-cell">${v.key}</td>
+        <td>${v.plat}</td>
+        <td>${v.vol}</td>
+        <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text3)" title="${v.url}">${v.url}</td>
+        <td style="color:var(--text3)">${v.notes}</td>
+        <td><button class="btn-delete" onclick="deleteVersion(${i})">Supprimer</button></td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+}
+
+function addVersion() {
+  const key = document.getElementById('new-v-key').value.trim().toUpperCase();
+  const plat = document.getElementById('new-v-plat').value;
+  const vol = document.getElementById('new-v-vol').value.trim();
+  const url = document.getElementById('new-v-url').value.trim();
+  const notes = document.getElementById('new-v-notes').value.trim();
+  if (!key) { toast('Clé requise'); return; }
+  const versions = loadData('nomenclature_versions', []);
+  versions.push({ key, plat, vol, url, notes });
+  saveData('nomenclature_versions', versions);
+  ['new-v-key','new-v-vol','new-v-url','new-v-notes'].forEach(id => document.getElementById(id).value = '');
+  renderVersions();
+  toast('Version ajoutée : ' + key);
+}
+
+function deleteVersion(i) {
+  const versions = loadData('nomenclature_versions', []);
+  versions.splice(i, 1);
+  saveData('nomenclature_versions', versions);
+  renderVersions();
+}
+
+// ─── EXPORT / IMPORT ALL ──────────────────────────────────────────────────────
+function exportAll() {
+  const data = {
+    authors: loadData('nomenclature_authors', []),
+    versions: loadData('nomenclature_versions', []),
+    history: loadData('nomenclature_history', []),
+    exported: new Date().toISOString()
+  };
+  download('nomenclature_backup_' + new Date().toISOString().slice(0,10) + '.json', JSON.stringify(data, null, 2), 'application/json');
+}
+
+function importTrigger() { document.getElementById('import-file').click(); }
+
+function importAll(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.authors) saveData('nomenclature_authors', data.authors);
+      if (data.versions) saveData('nomenclature_versions', data.versions);
+      if (data.history) saveData('nomenclature_history', data.history);
+      toast('Données importées avec succès');
+    } catch { toast('Erreur : fichier JSON invalide'); }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+// ─── UTILS ────────────────────────────────────────────────────────────────────
+function copyStr(str) {
+  navigator.clipboard.writeText(str).then(() => toast('Copié !')).catch(() => toast('Copié !'));
+}
+
+function download(filename, content, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type }));
+  a.download = filename;
+  a.click();
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+document.getElementById('plat-custom').style.display = 'block';
+liveUpdate();
+</script>
+</body>
+</html>
